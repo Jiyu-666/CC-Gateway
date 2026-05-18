@@ -187,6 +187,29 @@ docker logs claude-litellm-gateway --tail 120
 - 打开 Docker Desktop。
 - 等状态变为 Running 后重试 `ccgw-up`。
 
+### 9.6 `FAIL ... Empty or invalid response from LLM endpoint`（常见于聚合站）
+
+现象：
+- `validate_routes.sh` 里出现 `FAIL <model> :: ... Empty or invalid response ...`
+- 错误详情中包含 HTML 片段（而不是 JSON API 错误）
+
+原因：
+- 上游没有返回 OpenAI 兼容 JSON，而是返回了网页/风控页面。
+- 常见触发点是 base URL 配置少了 `/v1`，或该模型在该 key 下暂不可用。
+
+处理：
+1. 确认 `ccgw-env.sh` 中三条 base URL 都带 `/v1`：
+   - `DEEPSEEK_BASE_URL=https://api.deepseek.com/v1`
+   - `ANYROUTER_BASE_URL=https://anyrouter.top/v1`
+   - `DRQYQ_BASE_URL=https://api.drqyq.com/v1`
+2. 重启网关后再验：
+```bash
+ccgw-down
+ccgw-up
+./scripts/validate_routes.sh
+```
+3. 若只有某一路失败，通常是该 provider 对该模型临时不可用，切换到另一条已通过的路由。
+
 ### 9.4 `security ... could not be found in the keychain`
 
 原因：钥匙串条目不存在或写入失败。

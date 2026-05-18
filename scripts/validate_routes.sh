@@ -12,8 +12,17 @@ probe_model() {
   local model="$1"
   local payload
   payload="$(jq -n --arg m "$model" '{model: $m, messages: [{role:"user", content:"Reply with OK"}], max_tokens: 8}')"
-  curl -fsS -H "Authorization: Bearer ${KEY}" -H "Content-Type: application/json" \
-    -d "$payload" "${BASE}/v1/chat/completions" >/dev/null
+  local body
+  body="$(curl -sS -H "Authorization: Bearer ${KEY}" -H "Content-Type: application/json" \
+    -d "$payload" "${BASE}/v1/chat/completions")"
+  if jq -e 'has("error")' >/dev/null <<<"$body"; then
+    local msg
+    msg="$(jq -r '.error.message // "unknown error"' <<<"$body")"
+    echo "$msg"
+    return 1
+  fi
+  echo "OK"
+  return 0
 }
 
 MODELS=(
@@ -27,10 +36,10 @@ list_models >/tmp/ccgw-models.txt
 
 for m in "${MODELS[@]}"; do
   if grep -qx "$m" /tmp/ccgw-models.txt; then
-    if probe_model "$m"; then
+    if reason="$(probe_model "$m")"; then
       echo "PASS $m"
     else
-      echo "FAIL $m"
+      echo "FAIL $m :: $reason"
     fi
   else
     echo "MISS $m"

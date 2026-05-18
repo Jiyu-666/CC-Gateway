@@ -31,7 +31,7 @@ DRQYQ_API_KEY_1_INPUT='sk-...'
 ./scripts/install_claude_gateway.sh
 ```
 
-2. Reload shell and start gateway:
+2. Reload shell and start gateway (make sure Docker Desktop is already running):
 
 ```bash
 source ~/.zshrc
@@ -52,6 +52,8 @@ ccm claude-deepseek-v4-pro
 ```bash
 ./scripts/validate_routes.sh
 ```
+
+`FAIL ... Empty or invalid response ...` usually means upstream returned an HTML page (not API JSON). Check `docs/README.md` section `9.6`.
 
 ## Docs
 

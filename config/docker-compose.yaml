@@ -16,8 +16,9 @@ services:
       ANYROUTER_API_KEY_1: ${ANYROUTER_API_KEY_1}
       ANYROUTER_API_KEY_2: ${ANYROUTER_API_KEY_2}
       DRQYQ_API_KEY_1: ${DRQYQ_API_KEY_1}
-      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com}
-      ANYROUTER_BASE_URL: ${ANYROUTER_BASE_URL:-https://anyrouter.top}
-      DRQYQ_BASE_URL: ${DRQYQ_BASE_URL:-https://api.drqyq.com}
+      DEEPSEEK_BASE_URL: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com/v1}
+      ANYROUTER_BASE_URL: ${ANYROUTER_BASE_URL:-https://anyrouter.top/v1}
+      DRQYQ_BASE_URL: ${DRQYQ_BASE_URL:-https://api.drqyq.com/v1}
+      LITELLM_DISABLE_HTTP2: ${LITELLM_DISABLE_HTTP2:-true}
     volumes:
       - ./litellm_config.yaml:/app/config.yaml:ro

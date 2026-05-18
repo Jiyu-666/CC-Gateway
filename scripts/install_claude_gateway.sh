@@ -68,9 +68,12 @@ export ANYROUTER_API_KEY_1="$(get_secret cc/provider/anyrouter/key1)"
 export ANYROUTER_API_KEY_2="$(get_secret cc/provider/anyrouter/key2)"
 export DRQYQ_API_KEY_1="$(get_secret cc/provider/drqyq/key1)"
 export LITELLM_MASTER_KEY="$(get_secret cc/gateway/litellm/master_token)"
-export DEEPSEEK_BASE_URL="https://api.deepseek.com"
-export ANYROUTER_BASE_URL="https://anyrouter.top"
-export DRQYQ_BASE_URL="https://api.drqyq.com"
+export DEEPSEEK_BASE_URL="https://api.deepseek.com/v1"
+export ANYROUTER_BASE_URL="https://anyrouter.top/v1"
+export DRQYQ_BASE_URL="https://api.drqyq.com/v1"
+# Ensure upstream compatibility over HTTPS in some local environments where
+# provider endpoints may fail ALPN/TLS negotiation with HTTP/2.
+export LITELLM_DISABLE_HTTP2="true"
 EOS
 
   cat > "${BIN_DIR}/ccgw-up.sh" <<'EOS'
